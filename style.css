@@ -1,0 +1,522 @@
+body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+    }
+
+    .section-wrapper {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    h1.page-title {
+      text-align: center;
+      margin-top: 2rem;
+      color: #2c3e50;
+    }
+
+    h2.section-title {
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #3498db;
+    }
+
+    .menu-toggle, .hamburger {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: #333;
+        transition: 0.3s;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #fff;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        border-top: 1px solid #eee;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+      }
+
+      .menu-toggle:checked ~ .nav-links {
+        max-height: 300px;
+      }
+    }
+
+    .card {
+      width: 320px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden; 
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin: 0 auto;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image-wrapper {
+      width: 100%;
+      height: 180px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag {
+      background: #edf2f7;
+      color: #4a5568;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      margin: 0 0 0.5rem 0;
+      color: #2d3748;
+    }
+
+    .card-description {
+      color: #718096;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .card-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .pricing-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .price-card.recommended {
+      border: 2px solid #3498db;
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3498db;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+      border-radius: 20px;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 1rem 0 2rem 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: #718096;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2rem 0;
+      text-align: left;
+    }
+
+    .features li {
+      margin-bottom: 0.75rem;
+      position: relative;
+      padding-left: 1.5rem;
+      color: #4a5568;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    .price-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #3498db;
+      background: transparent;
+      color: #3498db;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .recommended .price-btn {
+      background: #3498db;
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .price-card.recommended {
+        transform: scale(1);
+      }
+    }
+
+    /* ==========================================
+       EXERCISE 4: FORM STYLING
+       ========================================== */
+    .styled-form {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid #3498db;
+      outline-offset: 2px;
+    }
+
+    input[type="text"]:user-invalid {
+      border-color: #e74c3c;
+    }
+
+    input[type="text"]:user-invalid ~ .error-msg {
+      display: block;
+    }
+
+    .error-msg {
+      display: none;
+      color: #e74c3c;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .custom-radio {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .custom-radio input {
+      appearance: none;
+      margin: 0;
+    }
+
+    .radio-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+    }
+
+    .custom-radio input:checked + .radio-box {
+      border-color: #3498db;
+      background-color: #3498db;
+    }
+
+    .custom-radio input:checked + .radio-box::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-auto-rows: 230px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    @media (min-width: 600px) {
+      .item-h { grid-column: span 2; }
+      .item-v { grid-row: span 2; }
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ==========================================
+       CHALLENGE 1: ACCORDION
+       ========================================== */
+    .accordion {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .accordion input[type="checkbox"] {
+      display: none;
+    }
+
+    .accordion label {
+      display: block;
+      padding: 1rem;
+      background: #f8fafc;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .accordion .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 1rem;
+      background: #fff;
+    }
+
+    .accordion input:checked ~ .content {
+      max-height: 200px;
+      padding: 1rem;
+    }
+
+    /* ==========================================
+       CHALLENGE 2: TOOLTIP
+       ========================================== */
+    .tooltip-container {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    button[data-tooltip] {
+      position: relative;
+      padding: 0.75rem 1.5rem;
+      background-color: #34495e;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      color: #fff;
+      padding: 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, bottom 0.2s;
+    }
+
+    button[data-tooltip]:hover::after {
+      opacity: 1;
+      bottom: 115%;
+    }
+
+    /* ==========================================
+       CHALLENGE 3: SPINNER
+       ========================================== */
+    .spinner-container {
+      display: flex;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
